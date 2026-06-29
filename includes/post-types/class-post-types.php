@@ -1,6 +1,6 @@
 <?php
 /**
- * Hub CPTs: pet and location (shell).
+ * Hub CPTs: Pet and Location (unified from legacy KennelPress / KennelFlow Vet models).
  *
  * @package KennelFlow
  */
@@ -10,9 +10,9 @@ namespace Landtech\KennelFlow\Core;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Class PostTypesShell
+ * Class PostTypes
  */
-class PostTypesShell {
+class PostTypes {
 
 	/**
 	 * Register CPTs on init.
@@ -24,7 +24,7 @@ class PostTypesShell {
 		self::register_location();
 
 		/**
-		 * Fires after Hub registers `ltkf_pet` and `ltkf_location`.
+		 * Fires after Hub registers `kf_pet` and `kf_location`.
 		 *
 		 * @since 0.1.0
 		 */
@@ -32,7 +32,7 @@ class PostTypesShell {
 	}
 
 	/**
-	 * Pets.
+	 * Pets (shared across KennelFlow add-ons).
 	 *
 	 * @return void
 	 */
@@ -61,7 +61,7 @@ class PostTypesShell {
 			'supports'        => array( 'title', 'editor', 'thumbnail' ),
 			'has_archive'     => false,
 			'show_in_rest'    => true,
-			'rest_base'       => 'ltkf-pets',
+			'rest_base'       => 'kf-pets',
 			'rewrite'         => false,
 		);
 
@@ -71,7 +71,7 @@ class PostTypesShell {
 	}
 
 	/**
-	 * Locations.
+	 * Physical locations / sites (CPT hub model).
 	 *
 	 * @return void
 	 */
@@ -79,7 +79,6 @@ class PostTypesShell {
 		$labels = array(
 			'name'               => __( 'Locations', 'kennelflow-core' ),
 			'singular_name'      => __( 'Location', 'kennelflow-core' ),
-			'add_new'            => __( 'Add New', 'kennelflow-core' ),
 			'add_new_item'       => __( 'Add New Location', 'kennelflow-core' ),
 			'edit_item'          => __( 'Edit Location', 'kennelflow-core' ),
 			'new_item'           => __( 'New Location', 'kennelflow-core' ),
@@ -101,7 +100,7 @@ class PostTypesShell {
 			'supports'        => array( 'title', 'editor', 'thumbnail' ),
 			'has_archive'     => false,
 			'show_in_rest'    => true,
-			'rest_base'       => 'ltkf-locations',
+			'rest_base'       => 'kf-locations',
 			'rewrite'         => false,
 		);
 

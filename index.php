@@ -1,6 +1,2 @@
 <?php
-/**
- * Silence is golden.
- *
- * @package KennelFlow
- */
+// Silence is golden.
