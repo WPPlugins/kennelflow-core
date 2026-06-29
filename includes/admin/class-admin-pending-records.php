@@ -275,9 +275,9 @@ class AdminPendingRecords {
 		}
 		try {
 			$tz = wp_timezone();
-			$d  = new DateTimeImmutable( $date_ymd . ' 12:00:00', $tz );
-			return $d->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
-		} catch ( Exception $e ) {
+			$d  = new \DateTimeImmutable( $date_ymd . ' 12:00:00', $tz );
+			return $d->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return '';
 		}

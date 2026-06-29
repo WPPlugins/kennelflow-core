@@ -503,16 +503,16 @@ class AdminClinicianProfiles {
 			: ( wp_timezone_string() ? wp_timezone_string() : 'UTC' );
 
 		try {
-			$tz = new DateTimeZone( $tz_string );
-		} catch ( Exception $e ) {
+			$tz = new \DateTimeZone( $tz_string );
+		} catch ( \Exception $e ) {
 			unset( $e );
-			$tz = new DateTimeZone( 'UTC' );
+			$tz = new \DateTimeZone( 'UTC' );
 		}
 
 		try {
-			$start_utc = new DateTimeImmutable( $start_gmt, new DateTimeZone( 'UTC' ) );
-			$end_utc   = new DateTimeImmutable( $end_gmt, new DateTimeZone( 'UTC' ) );
-		} catch ( Exception $e ) {
+			$start_utc = new \DateTimeImmutable( $start_gmt, new \DateTimeZone( 'UTC' ) );
+			$end_utc   = new \DateTimeImmutable( $end_gmt, new \DateTimeZone( 'UTC' ) );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return false;
 		}
@@ -540,9 +540,9 @@ class AdminClinicianProfiles {
 		);
 
 		try {
-			$last_day = new DateTimeImmutable( $last_instant->format( 'Y-m-d' ), $tz );
-			$cursor   = new DateTimeImmutable( $start_local->format( 'Y-m-d' ), $tz );
-		} catch ( Exception $e ) {
+			$last_day = new \DateTimeImmutable( $last_instant->format( 'Y-m-d' ), $tz );
+			$cursor   = new \DateTimeImmutable( $start_local->format( 'Y-m-d' ), $tz );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return false;
 		}
@@ -573,9 +573,9 @@ class AdminClinicianProfiles {
 
 			$open_str  = $cursor->format( 'Y-m-d' ) . ' ' . $st;
 			$close_str = $cursor->format( 'Y-m-d' ) . ' ' . $en;
-			$open      = DateTimeImmutable::createFromFormat( 'Y-m-d H:i', $open_str, $tz );
-			$close     = DateTimeImmutable::createFromFormat( 'Y-m-d H:i', $close_str, $tz );
-			if ( ! $open instanceof DateTimeImmutable || ! $close instanceof DateTimeImmutable ) {
+			$open      = \DateTimeImmutable::createFromFormat( 'Y-m-d H:i', $open_str, $tz );
+			$close     = \DateTimeImmutable::createFromFormat( 'Y-m-d H:i', $close_str, $tz );
+			if ( ! $open instanceof \DateTimeImmutable || ! $close instanceof \DateTimeImmutable ) {
 				return false;
 			}
 			if ( $close <= $open ) {

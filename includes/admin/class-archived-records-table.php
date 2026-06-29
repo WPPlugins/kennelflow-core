@@ -259,8 +259,8 @@ class ArchivedRecordsTable extends \WP_List_Table {
 	 */
 	protected static function format_datetime_site( $mysql_gmt ) {
 		try {
-			$d = new DateTimeImmutable( $mysql_gmt, new DateTimeZone( 'UTC' ) );
-		} catch ( Exception $e ) {
+			$d = new \DateTimeImmutable( $mysql_gmt, new \DateTimeZone( 'UTC' ) );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return $mysql_gmt;
 		}

@@ -46,7 +46,7 @@ class PublicCliniciansApi {
 			self::REST_NAMESPACE,
 			self::ROUTE,
 			array(
-				'methods'             => WP_REST_Server::READABLE,
+				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_items' ),
 				'permission_callback' => array( __CLASS__, 'permission_public_clinicians' ),
 				'args'                => array(

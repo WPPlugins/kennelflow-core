@@ -98,8 +98,8 @@ class AutomatedCrm {
 		}
 
 		try {
-			$utc = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
-		} catch ( Exception $e ) {
+			$utc = new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return;
 		}

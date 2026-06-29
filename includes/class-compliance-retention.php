@@ -312,10 +312,10 @@ class ComplianceRetention {
 	protected static function retention_cutoff_mysql_gmt( $years ) {
 		$years = max( 1, absint( $years ) );
 		try {
-			$d = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+			$d = new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) );
 			$d = $d->modify( '-' . $years . ' years' );
 			return $d->format( 'Y-m-d H:i:s' );
-		} catch ( Exception $e ) {
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return gmdate( 'Y-m-d H:i:s', time() - ( $years * YEAR_IN_SECONDS ) );
 		}

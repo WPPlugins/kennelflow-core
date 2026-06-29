@@ -42,7 +42,7 @@ class ReportCardApi {
 			self::REST_NAMESPACE,
 			self::ROUTE_BASE . '/boarded-pets',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
+				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_boarded_pets' ),
 				'permission_callback' => array( __CLASS__, 'permissions' ),
 			)
@@ -52,7 +52,7 @@ class ReportCardApi {
 			self::REST_NAMESPACE,
 			self::ROUTE_BASE,
 			array(
-				'methods'             => WP_REST_Server::CREATABLE,
+				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'send_report_card' ),
 				'permission_callback' => array( __CLASS__, 'permissions' ),
 				'args'                => array(

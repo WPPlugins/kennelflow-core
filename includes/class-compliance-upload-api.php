@@ -54,7 +54,7 @@ class ComplianceUploadApi {
 			self::REST_NAMESPACE,
 			self::ROUTE,
 			array(
-				'methods'             => WP_REST_Server::CREATABLE,
+				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'upload' ),
 				'permission_callback' => array( __CLASS__, 'permissions_logged_in' ),
 				'args'                => array(

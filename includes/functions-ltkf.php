@@ -595,8 +595,8 @@ function ltkf_get_current_occupancy_percentage() {
 
 	$window_start = gmdate( 'Y-m-d 00:00:00' );
 	try {
-		$start_d = new DateTimeImmutable( $window_start, new DateTimeZone( 'UTC' ) );
-	} catch ( Exception $e ) {
+		$start_d = new \DateTimeImmutable( $window_start, new \DateTimeZone( 'UTC' ) );
+	} catch ( \Exception $e ) {
 		unset( $e );
 		return 0.0;
 	}

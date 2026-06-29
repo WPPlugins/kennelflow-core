@@ -49,7 +49,7 @@ class AdminCalendarApi {
 			self::REST_NAMESPACE,
 			self::ROUTE,
 			array(
-				'methods'             => WP_REST_Server::READABLE,
+				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_calendar' ),
 				'permission_callback' => array( __CLASS__, 'permissions' ),
 				'args'                => array(
@@ -79,7 +79,7 @@ class AdminCalendarApi {
 			self::REST_NAMESPACE,
 			'/calendar/booking/(?P<id>\d+)',
 			array(
-				'methods'             => WP_REST_Server::EDITABLE,
+				'methods'             => \WP_REST_Server::EDITABLE,
 				'callback'            => array( __CLASS__, 'patch_booking' ),
 				'permission_callback' => array( __CLASS__, 'permissions' ),
 				'args'                => array(
@@ -97,7 +97,7 @@ class AdminCalendarApi {
 			'/bookings/(?P<id>\d+)',
 			array(
 				array(
-					'methods'             => WP_REST_Server::READABLE,
+					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( __CLASS__, 'proxy_get_booking' ),
 					'permission_callback' => array( __CLASS__, 'permissions' ),
 					'args'                => array(
@@ -131,7 +131,7 @@ class AdminCalendarApi {
 			'/bookings',
 			array(
 				array(
-					'methods'             => WP_REST_Server::CREATABLE,
+					'methods'             => \WP_REST_Server::CREATABLE,
 					'callback'            => array( __CLASS__, 'proxy_create_booking' ),
 					'permission_callback' => array( __CLASS__, 'permissions' ),
 					'args'                => self::get_hub_booking_context_meta_args(),
@@ -143,7 +143,7 @@ class AdminCalendarApi {
 			self::REST_NAMESPACE,
 			'/clinicians/(?P<id>\d+)/location-roster',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
+				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'get_clinician_location_roster' ),
 				'permission_callback' => array( __CLASS__, 'permissions' ),
 				'args'                => array(
@@ -431,9 +431,9 @@ class AdminCalendarApi {
 		}
 
 		try {
-			$start_d = new DateTimeImmutable( $start_date . ' 00:00:00', new DateTimeZone( 'UTC' ) );
-			$end_d   = new DateTimeImmutable( $end_date . ' 00:00:00', new DateTimeZone( 'UTC' ) );
-		} catch ( Exception $e ) {
+			$start_d = new \DateTimeImmutable( $start_date . ' 00:00:00', new \DateTimeZone( 'UTC' ) );
+			$end_d   = new \DateTimeImmutable( $end_date . ' 00:00:00', new \DateTimeZone( 'UTC' ) );
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return new \WP_Error(
 				'ltkf_invalid_dates',
@@ -921,10 +921,10 @@ class AdminCalendarApi {
 			return null;
 		}
 		try {
-			$d = new DateTimeImmutable( $s );
-			$d = $d->setTimezone( new DateTimeZone( 'UTC' ) );
+			$d = new \DateTimeImmutable( $s );
+			$d = $d->setTimezone( new \DateTimeZone( 'UTC' ) );
 			return $d->format( 'Y-m-d H:i:s' );
-		} catch ( Exception $e ) {
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return null;
 		}

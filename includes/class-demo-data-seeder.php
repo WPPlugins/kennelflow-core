@@ -604,10 +604,10 @@ class DemoDataSeeder {
 			return;
 		}
 
-		$utc = new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) );
+		$utc = new \DateTimeImmutable( 'now', new \DateTimeZone( 'UTC' ) );
 		try {
 			$expiration_gmt = $utc->modify( '+' . wp_rand( 180, 730 ) . ' days' )->format( 'Y-m-d H:i:s' );
-		} catch ( Exception $e ) {
+		} catch ( \Exception $e ) {
 			unset( $e );
 			return;
 		}

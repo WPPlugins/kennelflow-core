@@ -138,7 +138,7 @@ class UserRegistration {
 			self::REST_NAMESPACE,
 			'/register',
 			array(
-				'methods'             => WP_REST_Server::CREATABLE,
+				'methods'             => \WP_REST_Server::CREATABLE,
 				'callback'            => array( __CLASS__, 'handle_register' ),
 				'permission_callback' => array( __CLASS__, 'permission_public_registration' ),
 				'args'                => array(
@@ -177,7 +177,7 @@ class UserRegistration {
 			self::REST_NAMESPACE,
 			'/verify-email',
 			array(
-				'methods'             => WP_REST_Server::READABLE,
+				'methods'             => \WP_REST_Server::READABLE,
 				'callback'            => array( __CLASS__, 'handle_verify_email' ),
 				'permission_callback' => array( __CLASS__, 'permission_public_verify_email' ),
 				'args'                => array(

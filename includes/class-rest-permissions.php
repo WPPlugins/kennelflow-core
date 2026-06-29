@@ -87,7 +87,7 @@ class RestPermissions {
 			self::ROUTE,
 			array(
 				array(
-					'methods'             => WP_REST_Server::READABLE,
+					'methods'             => \WP_REST_Server::READABLE,
 					'callback'            => array( __CLASS__, 'get_permissions' ),
 					'permission_callback' => array( __CLASS__, 'permission_manage' ),
 				),
