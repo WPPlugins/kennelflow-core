@@ -466,9 +466,14 @@ class AdminCalendarApi {
 	public static function get_calendar( $request ) {
 		$table = ltkf_bookings_table_name();
 		if ( ! is_string( $table ) || ! preg_match( '/^[a-zA-Z0-9_]+$/', $table ) || ! ltkf_table_exists( $table ) ) {
+			if ( class_exists( '\Landtech\KennelFlow\Core\CoreDb' ) ) {
+				\Landtech\KennelFlow\Core\CoreDb::install();
+			}
+		}
+		if ( ! is_string( $table ) || ! preg_match( '/^[a-zA-Z0-9_]+$/', $table ) || ! ltkf_table_exists( $table ) ) {
 			return new \WP_Error(
 				'ltkf_no_bookings_table',
-				__( 'Bookings table is not available.', 'kennelflow-core' ),
+				__( 'Bookings table is not available. Deactivate and reactivate KennelFlow Core, or update to the latest version.', 'kennelflow-core' ),
 				array( 'status' => 503 )
 			);
 		}

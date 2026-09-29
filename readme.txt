@@ -2,9 +2,9 @@
 Contributors: brelandr
 Tags: pets, kennel, boarding, hub
 Requires at least: 6.2
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.23
+Stable tag: 0.3.24
 Text Domain: kennelflow-core
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,9 +13,17 @@ Hub foundation for KennelFlow: shared pets/locations, owner-pet linking, contrac
 
 == Description ==
 
+**[Launch the full KennelFlow suite demo on InstaWP](https://app.instawp.io/launch?s=kennelflow&d=v2)** — open a temporary WordPress site with KennelFlow Core, Boarding, Vet, Groom, sample data, and the demo theme. No install on your server.
+
 KennelFlow Core registers the shared data model and owner portal building blocks used by KennelFlow Boarding, KennelFlow Vet, GroomPress, and related plugins.
 
 == Try It Live - Preview This Plugin Instantly ==
+
+**Full KennelFlow suite (InstaWP)**
+
+[Launch KennelFlow on InstaWP](https://app.instawp.io/launch?s=kennelflow&d=v2) — explore boarding, clinic, grooming, owner portal, staff calendar, and sample pets on a pre-configured temporary site. Log in as **admin** / **password** (demo owner: **demoowner** / **password**).
+
+**This plugin only (WordPress Playground)**
 
 Try KennelFlow Core in WordPress Playground without installing anything locally. The blueprint installs the plugin from **WordPress.org**, creates a demo location, two pets, a demo pet owner (**demoowner** / **password**), and sets the site homepage to the owner portal with `[ltkf_dashboard]`. Log in as **admin** / **password** to explore **KennelFlow Hub** in wp-admin.
 
@@ -97,6 +105,15 @@ To rebuild from source:
 Source files are available in the plugin's `src/` directory and on the public repository.
 
 == Changelog ==
+
+= 0.3.24 =
+* Security: **Additional roles (KennelFlow)** UI and save no longer allow users to add or remove extra roles on their own profile (matches WordPress core role-edit behavior); save also requires `promote_user` for the target account.
+* Owner portal **Book a stay**: show availability check and online booking even when the waitlist table is missing; waitlist join is optional.
+* Ensure waitlist DB schema is created on Core plugin upgrades (not only activation).
+* Hub calendar: ensure `kf_bookings` table on upgrade and calendar REST read; improve front-end script enqueue (block editor shortcodes, React deps, wp_footer failsafe).
+* Hub calendar CSP: remove inline boot scripts (strict Content-Security-Policy hosts); skip `wp_set_script_translations` on front-end by default; rebuild bundle without eval devtool.
+* **Live demo**: InstaWP full KennelFlow suite link in readme; **Live demo** and **Get Premium** links on the Plugins screen.
+* Demo appointments: calendar popover and wp-admin booking edit show guidance to use the **Booking details** meta box below the editor.
 
 = 0.3.23 =
 * Hub calendar: booking session photos for boarding stays and clinic appointments (Take photo + Choose photo), alongside grooming.
