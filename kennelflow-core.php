@@ -3,7 +3,7 @@
  * Plugin Name:       KennelFlow Core
  * Plugin URI:         https://wordpress.org/plugins/kennelflow-core/
  * Description:        Hub foundation for KennelFlow: shared pets & locations, owner↔pet user mapping, and contracts for add-ons (KennelFlow Boarding, KennelFlow Vet, KennelFlow Groom, etc.).
- * Version:            0.3.24
+ * Version:            0.3.25
  * Requires at least:  6.2
  * Requires PHP:       7.4
  * Tested up to:       6.8
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LTKF_CORE_VERSION', '0.3.24' );
+define( 'LTKF_CORE_VERSION', '0.3.25' );
 define( 'LTKF_PLUGIN_FILE', __FILE__ );
 define( 'LTKF_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LTKF_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
