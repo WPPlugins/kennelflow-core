@@ -26,7 +26,10 @@ require_once $ltkf_licensing_dir . 'class-kennelflow-landtech-license-client-sdk
 require_once $ltkf_licensing_dir . 'class-landtech-premium-update-offer.php';
 require_once $ltkf_licensing_dir . 'class-kennelflow-landtech-license-admin-settings-helper.php';
 require_once $ltkf_licensing_dir . 'class-kennelflow-suite-license.php';
-require_once $ltkf_licensing_dir . 'class-kennelflow-pro-updater.php';
+/*
+ * KennelFlow_Pro_Updater is owned by each Pro plugin (not shipped in WordPress.org Core).
+ * Pro bootstraps the class before calling ltkf_register_kennelflow_pro_updater().
+ */
 require_once $ltkf_licensing_dir . 'class-kennelflow-suite-license-admin.php';
 
 /**

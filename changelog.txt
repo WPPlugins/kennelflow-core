@@ -2,6 +2,16 @@
 
 Full history for versions before the current Stable tag. The plugin readme.txt keeps only the latest release notes.
 
+= 0.3.26 =
+* Booking times: display and edit in the WordPress site timezone (Settings → General); storage remains UTC.
+* Owner portal booking table: local Start/End labels and formatted times.
+* Hub calendar: week day columns and REST date range use site-local midnights so evening bookings land on the correct local day.
+
+= 0.3.25 =
+* Demo Data Sandbox: fix Start / Wipe request failing with a generic error because `class_exists( 'DemoDataSeeder' )` looked for a global class; the seeder is namespaced (`DemoDataSeeder::class`).
+* Demo Data Seeder: reference global KennelFlow Boarding and GroomPress classes with a leading `\` so Action Scheduler batches no longer fatal inside the Core namespace.
+* Demo Data Seeder: use namespaced `class_exists( …::class )` for Core helpers (`AdminClinicianProfiles`, `ComplianceRetention`) during seed.
+
 = 0.3.24 =
 * Security: **Additional roles (KennelFlow)** UI and save no longer allow users to add or remove extra roles on their own profile (matches WordPress core role-edit behavior); save also requires `promote_user` for the target account.
 * Owner portal **Book a stay**: show availability check and online booking even when the waitlist table is missing; waitlist join is optional.

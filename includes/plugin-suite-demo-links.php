@@ -83,6 +83,24 @@ function ltkf_is_kennelflow_pro_plugin_active( $pro_basename = '' ) {
 }
 
 /**
+ * Plugins-screen link label with a literal text domain (Plugin Check).
+ *
+ * @param string $which       `live_demo` or `get_premium`.
+ * @param string $text_domain KennelFlow plugin text domain slug.
+ * @return string Escaped label HTML.
+ */
+function ltkf_suite_plugins_screen_link_label( $which, $text_domain ) {
+	$which = sanitize_key( (string) $which );
+	unset( $text_domain ); // Shared helper lives in Core; always use kennelflow-core domain.
+
+	if ( 'live_demo' === $which ) {
+		return esc_html__( 'Live demo', 'kennelflow-core' );
+	}
+
+	return esc_html__( 'Get Premium', 'kennelflow-core' );
+}
+
+/**
  * Append Live demo / Get Premium links under a plugin row (action links column).
  *
  * @param array<string, string> $links            Existing links.
@@ -100,7 +118,7 @@ function ltkf_append_suite_demo_action_links( $links, $text_domain, $pro_basenam
 		$links['ltkf_suite_live_demo'] = sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 			esc_url( $demo_url ),
-			esc_html__( 'Live demo', $text_domain )
+			ltkf_suite_plugins_screen_link_label( 'live_demo', $text_domain )
 		);
 	}
 
@@ -110,7 +128,7 @@ function ltkf_append_suite_demo_action_links( $links, $text_domain, $pro_basenam
 			$links['ltkf_suite_get_premium'] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 				esc_url( $premium_url ),
-				esc_html__( 'Get Premium', $text_domain )
+				ltkf_suite_plugins_screen_link_label( 'get_premium', $text_domain )
 			);
 		}
 	}
@@ -138,7 +156,7 @@ function ltkf_filter_suite_demo_plugin_row_meta( $links, $file, $plugin_basename
 		$links[] = sprintf(
 			'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 			esc_url( $demo_url ),
-			esc_html__( 'Live demo', $text_domain )
+			ltkf_suite_plugins_screen_link_label( 'live_demo', $text_domain )
 		);
 	}
 
@@ -148,7 +166,7 @@ function ltkf_filter_suite_demo_plugin_row_meta( $links, $file, $plugin_basename
 			$links[] = sprintf(
 				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
 				esc_url( $premium_url ),
-				esc_html__( 'Get Premium', $text_domain )
+				ltkf_suite_plugins_screen_link_label( 'get_premium', $text_domain )
 			);
 		}
 	}

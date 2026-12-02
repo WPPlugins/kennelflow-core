@@ -475,6 +475,36 @@ if ( ! function_exists( 'ltkf_suite_landtech_license_append_plugin_version_to_ur
 	}
 }
 
+if ( ! function_exists( 'ltkf_suite_landtech_license_i18n' ) ) {
+	/**
+	 * License helper strings with a literal text domain per KennelFlow plugin (Plugin Check).
+	 *
+	 * @param string $message_key revoked|reason|version_ceiling.
+	 * @param string $text_domain Plugin text domain slug.
+	 * @return string Unescaped translated string.
+	 */
+	function ltkf_suite_landtech_license_i18n( $message_key, $text_domain ) {
+		$message_key = sanitize_key( (string) $message_key );
+		unset( $text_domain ); // Shared helper lives in Core; always use kennelflow-core domain.
+
+		if ( 'revoked' === $message_key ) {
+			return __( 'This license has been revoked on the entitlement server and cannot be activated.', 'kennelflow-core' );
+		}
+
+		if ( 'reason' === $message_key ) {
+			/* translators: %s: server-provided reason text */
+			return __( 'Reason: %s', 'kennelflow-core' );
+		}
+
+		if ( 'version_ceiling' === $message_key ) {
+			/* translators: 1: requested plugin version, 2: highest entitled version */
+			return __( 'This license cannot activate version %1$s. Your update entitlement has ended; the highest entitled version is %2$s.', 'kennelflow-core' );
+		}
+
+		return '';
+	}
+}
+
 if ( ! function_exists( 'ltkf_suite_landtech_license_precheck_activation_blocked_message' ) ) {
 	/**
 	 * Optional client-side check before LMFWC activate: block when LandTech reports revoked (needs shared secret).
@@ -518,11 +548,11 @@ if ( ! function_exists( 'ltkf_suite_landtech_license_precheck_activation_blocked
 			if ( is_array( $data ) ) {
 				$reason = isset( $data['reason_code'] ) ? sanitize_key( (string) $data['reason_code'] ) : '';
 				if ( 'revoked' === $reason ) {
-					$msg = __( 'This license has been revoked on the entitlement server and cannot be activated.', $text_domain );
+					$msg = ltkf_suite_landtech_license_i18n( 'revoked', $text_domain );
 					if ( ! empty( $data['revocation_reason'] ) ) {
 						$msg .= ' ' . sprintf(
 							/* translators: %s: revocation reason */
-							__( 'Reason: %s', $text_domain ),
+							ltkf_suite_landtech_license_i18n( 'reason', $text_domain ),
 							sanitize_text_field( (string) $data['revocation_reason'] )
 						);
 					}
@@ -539,11 +569,11 @@ if ( ! function_exists( 'ltkf_suite_landtech_license_precheck_activation_blocked
 		$reason  = isset( $st['reason_code'] ) ? sanitize_key( (string) $st['reason_code'] ) : '';
 		$revoked = ! empty( $st['is_revoked'] ) || 'revoked' === $reason;
 		if ( $revoked ) {
-			$msg = __( 'This license has been revoked on the entitlement server and cannot be activated.', $text_domain );
+			$msg = ltkf_suite_landtech_license_i18n( 'revoked', $text_domain );
 			if ( ! empty( $st['revocation_reason'] ) ) {
 				$msg .= ' ' . sprintf(
 					/* translators: %s: revocation reason */
-					__( 'Reason: %s', $text_domain ),
+					ltkf_suite_landtech_license_i18n( 'reason', $text_domain ),
 					sanitize_text_field( (string) $st['revocation_reason'] )
 				);
 			}
@@ -556,7 +586,7 @@ if ( ! function_exists( 'ltkf_suite_landtech_license_precheck_activation_blocked
 			if ( '' !== $ceiling && '' !== $attempt ) {
 				return sprintf(
 					/* translators: 1: attempted version, 2: max entitled version */
-					__( 'This license cannot activate version %1$s. Your update entitlement has ended; the highest entitled version is %2$s.', $text_domain ),
+					ltkf_suite_landtech_license_i18n( 'version_ceiling', $text_domain ),
 					$attempt,
 					$ceiling
 				);

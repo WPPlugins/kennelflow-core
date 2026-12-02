@@ -883,8 +883,8 @@ class Portal {
 		echo '<table class="kf-portal__table"><thead><tr>';
 		echo '<th>' . esc_html__( 'Pet', 'kennelflow-core' ) . '</th>';
 		echo '<th>' . esc_html__( 'Booking', 'kennelflow-core' ) . '</th>';
-		echo '<th>' . esc_html__( 'Start (UTC)', 'kennelflow-core' ) . '</th>';
-		echo '<th>' . esc_html__( 'End (UTC)', 'kennelflow-core' ) . '</th>';
+		echo '<th>' . esc_html__( 'Start', 'kennelflow-core' ) . '</th>';
+		echo '<th>' . esc_html__( 'End', 'kennelflow-core' ) . '</th>';
 		echo '<th>' . esc_html__( 'Status', 'kennelflow-core' ) . '</th>';
 		if ( $show_pay_now ) {
 			echo '<th>' . esc_html__( 'Actions', 'kennelflow-core' ) . '</th>';
@@ -919,11 +919,18 @@ class Portal {
 				$balance_ctx = $balance_map[ (int) $b->post_id ];
 			}
 
+			$start_local = function_exists( 'ltkf_format_gmt_datetime' )
+				? ltkf_format_gmt_datetime( (string) $b->start_gmt )
+				: (string) $b->start_gmt;
+			$end_local   = function_exists( 'ltkf_format_gmt_datetime' )
+				? ltkf_format_gmt_datetime( (string) $b->end_gmt )
+				: (string) $b->end_gmt;
+
 			echo '<tr>';
 			echo '<td>' . esc_html( $pet_title ) . '</td>';
 			echo '<td>' . esc_html( $b_title ) . '</td>';
-			echo '<td>' . esc_html( (string) $b->start_gmt ) . '</td>';
-			echo '<td>' . esc_html( (string) $b->end_gmt ) . '</td>';
+			echo '<td>' . esc_html( $start_local ) . '</td>';
+			echo '<td>' . esc_html( $end_local ) . '</td>';
 			echo '<td>' . esc_html( (string) $b->status ) . '</td>';
 			if ( $show_pay_now ) {
 				echo '<td>';

@@ -360,6 +360,114 @@ function ltkf_bookings_table_name() {
 }
 
 /**
+ * Resolve an IANA timezone string or DateTimeZone to a DateTimeZone instance.
+ *
+ * Falls back to the WordPress site timezone (Settings → General).
+ *
+ * @param string|\DateTimeZone|null $timezone IANA name, zone object, or null for site TZ.
+ * @return \DateTimeZone
+ */
+function ltkf_resolve_timezone( $timezone = null ) {
+	if ( $timezone instanceof \DateTimeZone ) {
+		return $timezone;
+	}
+	if ( is_string( $timezone ) && '' !== $timezone ) {
+		try {
+			return new \DateTimeZone( $timezone );
+		} catch ( \Exception $e ) {
+			unset( $e );
+		}
+	}
+	if ( function_exists( 'wp_timezone' ) ) {
+		return wp_timezone();
+	}
+	$s = function_exists( 'wp_timezone_string' ) ? (string) wp_timezone_string() : 'UTC';
+	try {
+		return new \DateTimeZone( '' !== $s ? $s : 'UTC' );
+	} catch ( \Exception $e ) {
+		unset( $e );
+		return new \DateTimeZone( 'UTC' );
+	}
+}
+
+/**
+ * Format a UTC MySQL datetime for display in the site (or given) timezone.
+ *
+ * Storage remains UTC; this is display-only.
+ *
+ * @param string                         $mysql_gmt Y-m-d H:i:s UTC (or empty).
+ * @param string|\DateTimeZone|null      $timezone  IANA / zone, or null for wp_timezone().
+ * @param string|null                    $format    PHP date format; default WP date + time options.
+ * @return string Empty string when input is empty or invalid.
+ */
+function ltkf_format_gmt_datetime( $mysql_gmt, $timezone = null, $format = null ) {
+	$mysql_gmt = trim( (string) $mysql_gmt );
+	if ( '' === $mysql_gmt ) {
+		return '';
+	}
+	$ts = strtotime( $mysql_gmt . ' UTC' );
+	if ( false === $ts ) {
+		return '';
+	}
+	if ( null === $format || '' === (string) $format ) {
+		$format = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+	}
+	$tz = ltkf_resolve_timezone( $timezone );
+	return wp_date( (string) $format, $ts, $tz );
+}
+
+/**
+ * Convert a UTC MySQL datetime to a local wall-clock MySQL string (same format, different zone).
+ *
+ * Useful for admin datetime inputs that should show local time while meta stays *_gmt.
+ *
+ * @param string                    $mysql_gmt Y-m-d H:i:s UTC.
+ * @param string|\DateTimeZone|null $timezone  Target zone; null = site TZ.
+ * @return string Y-m-d H:i:s in $timezone, or empty on failure.
+ */
+function ltkf_gmt_to_local_mysql( $mysql_gmt, $timezone = null ) {
+	$mysql_gmt = trim( (string) $mysql_gmt );
+	if ( '' === $mysql_gmt ) {
+		return '';
+	}
+	try {
+		$utc = new \DateTimeImmutable( $mysql_gmt, new \DateTimeZone( 'UTC' ) );
+	} catch ( \Exception $e ) {
+		unset( $e );
+		return '';
+	}
+	$local = $utc->setTimezone( ltkf_resolve_timezone( $timezone ) );
+	return $local->format( 'Y-m-d H:i:s' );
+}
+
+/**
+ * Convert a local wall-clock MySQL datetime to UTC MySQL for storage.
+ *
+ * Accepts `Y-m-d H:i:s`, `Y-m-d H:i`, or `Y-m-d\TH:i` (datetime-local).
+ *
+ * @param string                    $local_mysql Local wall time string.
+ * @param string|\DateTimeZone|null $timezone    Source zone; null = site TZ.
+ * @return string Y-m-d H:i:s UTC, or empty on failure.
+ */
+function ltkf_local_mysql_to_gmt( $local_mysql, $timezone = null ) {
+	$local_mysql = trim( (string) $local_mysql );
+	if ( '' === $local_mysql ) {
+		return '';
+	}
+	$local_mysql = str_replace( 'T', ' ', $local_mysql );
+	if ( preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $local_mysql ) ) {
+		$local_mysql .= ':00';
+	}
+	try {
+		$local = new \DateTimeImmutable( $local_mysql, ltkf_resolve_timezone( $timezone ) );
+	} catch ( \Exception $e ) {
+		unset( $e );
+		return '';
+	}
+	return $local->setTimezone( new \DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
+}
+
+/**
  * IANA timezone for a Hub `kf_location` (KennelFlow Boarding facility settings when available).
  *
  * Cached 24 hours per location; invalidated when the location post is saved or deleted.
@@ -1745,31 +1853,43 @@ function ltkf_get_calendar_localized_settings() {
 	}
 
 	$debug_enabled = ltkf_calendar_debug_enabled();
-	$show_debug    = $debug_enabled;
-	if ( ! $show_debug && is_admin() && current_user_can( 'manage_options' ) ) {
-		$show_debug = true;
-	}
+	// Default off for admins; WP_DEBUG / ltkf_calendar_debug still forces the panel on.
+	$show_debug = $debug_enabled;
 
 	/**
-	 * Show the in-page KennelFlow calendar debug panel (admins / WP_DEBUG).
+	 * Show the in-page KennelFlow calendar debug panel (WP_DEBUG / explicit filter).
+	 *
+	 * Admins can also opt in from the calendar UI (`can_toggle_debug_panel`).
 	 *
 	 * @since 0.3.8
 	 *
-	 * @param bool $show_debug Default: site admins in wp-admin or when calendar debug is on.
+	 * @param bool $show_debug Default: true only when calendar debug is enabled (WP_DEBUG).
 	 */
 	$show_debug = (bool) apply_filters( 'ltkf_calendar_show_debug_panel', $show_debug );
 
+	$can_toggle_debug = current_user_can( 'manage_options' );
+
+	/**
+	 * Whether the current user may show/hide the Hub calendar debug panel from the UI.
+	 *
+	 * @since 0.3.28
+	 *
+	 * @param bool $can_toggle Default: users with manage_options.
+	 */
+	$can_toggle_debug = (bool) apply_filters( 'ltkf_calendar_can_toggle_debug_panel', $can_toggle_debug );
+
 	$localized = array(
-		'rest_url'             => esc_url_raw( rest_url() ),
-		'nonce'                => wp_create_nonce( 'wp_rest' ),
-		'admin_url'            => admin_url(),
-		'bookings_create_path' => '/kennelflow/v1/bookings',
-		'site_timezone'        => $tz,
-		'debug'                => $debug_enabled,
-		'show_debug_panel'     => $show_debug,
-		'force_debug_log'      => $show_debug || $debug_enabled,
-		'script_version'       => defined( 'LTKF_CORE_VERSION' ) ? (string) LTKF_CORE_VERSION : '',
-		'strings'              => array(
+		'rest_url'               => esc_url_raw( rest_url() ),
+		'nonce'                  => wp_create_nonce( 'wp_rest' ),
+		'admin_url'              => admin_url(),
+		'bookings_create_path'   => '/kennelflow/v1/bookings',
+		'site_timezone'          => $tz,
+		'debug'                  => $debug_enabled,
+		'show_debug_panel'       => $show_debug,
+		'can_toggle_debug_panel' => $can_toggle_debug,
+		'force_debug_log'        => $show_debug || $debug_enabled,
+		'script_version'         => defined( 'LTKF_CORE_VERSION' ) ? (string) LTKF_CORE_VERSION : '',
+		'strings'                => array(
 			'scripts_did_not_load' => __(
 				'Calendar scripts did not load. Reload the page or check the browser console for JavaScript errors.',
 				'kennelflow-core'

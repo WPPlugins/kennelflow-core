@@ -1,10 +1,10 @@
 === KennelFlow Core ===
 Contributors: brelandr
 Tags: pets, kennel, boarding, hub
-Requires at least: 6.2
+Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.25
+Stable tag: 0.3.31
 Text Domain: kennelflow-core
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -73,6 +73,10 @@ This plugin does not send your site data to LandTech or third-party servers by d
 
 No. Core features work without it. Checkout, deposits, and portal payment buttons require WooCommerce.
 
+= What timezone do booking times use? =
+
+Booking times are stored in UTC and shown in the WordPress site timezone (Settings → General). Facility timezone settings (when present on an add-on) can also drive location-scoped display. Set both to your local IANA zone (for example America/Chicago) so staff and owners see wall-clock times, not raw UTC strings.
+
 == Screenshots ==
 
 1. KennelFlow Hub — quick links to daily work, configuration, and safety tools.
@@ -104,16 +108,45 @@ To rebuild from source:
 
 Source files are available in the plugin's `src/` directory and on the public repository.
 
+== Development ==
+
+Unminified JavaScript and CSS sources: https://github.com/brelandr/kennelflow-core — build with `npm install` and `npm run build`.
+
 == Changelog ==
 
-= 0.3.25 =
-* Demo Data Sandbox: fix Start / Wipe request failing with a generic error because `class_exists( 'DemoDataSeeder' )` looked for a global class; the seeder is namespaced (`DemoDataSeeder::class`).
-* Demo Data Seeder: reference global KennelFlow Boarding and GroomPress classes with a leading `\` so Action Scheduler batches no longer fatal inside the Core namespace.
-* Demo Data Seeder: use namespaced `class_exists( …::class )` for Core helpers (`AdminClinicianProfiles`, `ComplianceRetention`) during seed.
+= 0.3.31 =
+* Security: require edit_posts (staff) for /wp/v2/kf-pets and /wp/v2/kf-locations; stop anonymous listing of pets, locations, editor content, and owner_name. Owner portal /kennelflow/v1/me/pets is unchanged. Thanks to kta1kri, an independent security researcher focused on coordinated vulnerability disclosure and security audits, for the responsible report.
+* Compliance: exclude Pro updater from the WordPress.org zip; externalize React/jsx-runtime in Hub calendar, checkout blocks, report card, permissions matrix, and booking wizard; prefix uninstall table loop variables; Requires at least 6.6 (react-jsx-runtime).
+
+= 0.3.30 =
+* Compatibility: WordPress 7.2; Plugin Check — remove Tested up to from plugin header; literal text domains in suite licensing helpers; escape hub calendar shell markup output.
+
+= 0.3.29 =
+* Hub calendar: fix missing Hide calendar debug after opting in.
+
+= 0.3.28 =
+* Hub calendar: debug panel off by default for admins; Show calendar debug button to opt in (preference stored in the browser).
+
+= 0.3.27 =
+* Hub Add booking: rename boarding resource field label from Kennel to Kennel / Room.
+
+= 0.3.26 =
+* Booking times: display and edit in the WordPress site timezone (Settings → General); storage remains UTC.
+* Owner portal booking table: local Start/End labels and formatted times.
+* Hub calendar: week day columns and REST date range use site-local midnights so evening bookings land on the correct local day.
 
 Older entries: see `changelog.txt` in the plugin package.
 
 == Upgrade Notice ==
 
-= 0.3.25 =
-Fixes Demo Data Sandbox Start/Wipe (namespaced seeder check) and demo batch fatals when referencing Boarding/GroomPress classes from Core.
+= 0.3.31 =
+Security: Hub pets/locations REST no longer public. Thanks to kta1kri for the responsible disclosure.
+
+= 0.3.29 =
+Fix Hide calendar debug after showing the panel.
+
+= 0.3.28 =
+Calendar debug panel is opt-in for admins via Show calendar debug.
+
+= 0.3.27 =
+Add booking field label is now Kennel / Room.
